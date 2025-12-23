@@ -623,6 +623,13 @@ In order to send Push notifications using the Huawei Mobile Services (HMS) you w
 
 TwinPush includes integration with SAML for Single Sign-On (SSO) authentication using Identity Providers (IdPs) such as Microsoft Entra ID, Google Workspace, and others.
 
+From your Identity Provider (IdP), you can manage aspects such as user authentication, password policies, authentication factors, and access control.
+
+> Important: TwinPush does not automatically manage or sync users created in the IdP. Only users who have been invited through the TwinPush team management section can log in.
+
+Although authentication is handled through the IdP, user roles and permissions within TwinPush are still managed from the TwinPush Team management interface.
+
+
 > **Only the owner of your TwinPush account can access the SAML/SSO authentication settings.**  
 > [Contact us](mailto:support@twincoders.com) if you need this feature to be enabled for your account.
 
@@ -640,6 +647,8 @@ Click the **Edit Settings** button to start configuring your Identity Provider (
 
 
 ### SAML on the IdP Side
+
+In your Identity Provider, you must create an application, for example “TwinPush SSO”, and add the users who should have access to that application.
 
 The following parameters must be configured in the application set up within your Identity Provider (e.g., Azure Entra ID or Google Workspace) to integrate with TwinPush:
 
