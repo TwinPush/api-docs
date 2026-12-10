@@ -427,7 +427,7 @@ Al tratarse de una tarea "pesada" TwinPush ofrece la posibilidad de descargarse 
 
 ## Ajustes
 
-En la pestaña de Ajustes tendremos acceso a los parámetros de configuración de nuestra Aplicación, las claves de autenticación para la integración o la gestión de equipo.
+En los ajustes de la aplicación puedes configurar la consola, gestionar las claves de API de tus integraciones e invitar a las personas que trabajan en ella.
 
 ### Detalle de Aplicación:
 Podremos modificar los datos principales de nuestra Aplicación, tales como:
@@ -458,37 +458,49 @@ Podremos modificar los datos principales de nuestra Aplicación, tales como:
     * Solo desde consola web: se permite crear y enviar notificaciones broadcast solamente desde la consola web y no será posible hacerlo desde el API.
     * No permitir: no se permite crear ni enviar notificaciones de este tipo.
 
-* **IPs de acceso a la consola permitidas**: Indica aquí la **lista blanca de direcciones IPs públicas** que podrán acceder a la Consola Web de TwinPush. Escribe cada dirección IP, y seguidamente pulsa la tecla Intro antes de escribir la siguiente IP. Borra una IP configurada pulsando sobre la X a la izquierda. Podrás utilizar notación CIDR para rangos de subredes. TwinPush siempre te va a sugerir tu propia dirección IP actual y también las direcciones IP's que hayas configurado en otras APPs de tu cuenta de TwinPush. Cuando hayas completado la lista blanca, pulsa sobre el botón Actualizar.
+### Filtros por IP
 
-[![](https://i.imgur.com/IMRAF2Cl.png)](https://i.imgur.com/IMRAF2C.png)
+TwinPush tiene listas independientes para el acceso a la consola y para las peticiones de API. Usa la IP pública de salida que ve TwinPush. Por ejemplo, la consola puede recibir la IP de la VPN de la oficina y la API, la del servidor que envía notificaciones.
 
+| Qué quieres restringir | Dónde se configura | A quién afecta |
+| --- | --- | --- |
+| La consola del equipo | Menú de usuario → **Ajustes de autenticación** → **Filtro por IP del equipo** | A los accesos a la consola en todos los subdominios de ese equipo, incluido el inicio de sesión. La API y las rutas públicas, como las notificaciones enriquecidas, quedan fuera. |
+| La consola de una aplicación | **Ajustes** de la aplicación → **Filtro por IP de la aplicación** | A los accesos a esa aplicación desde la consola. Si el equipo también tiene filtro, la dirección debe estar permitida por ambos. |
+| Las claves de servidor del equipo | Menú de usuario → **Ajustes de autenticación** → **Filtro por IP para claves de servidor** | A las claves de servidor de todas las aplicaciones del equipo, incluidas las migradas. Las claves del SDK y las peticiones de dispositivo sin clave quedan fuera de este filtro. |
+| Una clave de API | **Ajustes** de la aplicación → **Claves de API** → **Editar** → selecciona la clave → **Editar** | Solo a las peticiones con esa clave. Si es de servidor, también se aplica el filtro de claves de servidor del equipo. |
 
-**Importante:** Las direcciones IPs de la lista deben ser las IPs públicas o externas, no se utilizan IPs privadas o de red interna.
-Si tu propia IP es dinámica, lo cual ocurre en la mayoría de los casos, asegúrate de incluir el rango de IPs públicas que utiliza tu organización.
+El propietario del equipo configura los dos filtros de **Ajustes de autenticación**. Para cambiar el filtro de consola de una aplicación, necesitas el permiso de ajustes de esa aplicación.
 
+1. Abre el panel del filtro de consola o de claves de servidor del equipo y pulsa **Editar**.
+2. Introduce una dirección IPv4, IPv6 o red CIDR por línea. Para activar el filtro de consola, incluye tu IP actual o un rango que la contenga. Para las claves de servidor, introduce las IP de salida de tus servidores.
+3. Pulsa **Revisar cambios**. Comprueba las entradas que se añaden y las que se quitan. Elige **Volver a editar** para corregirlas o **Confirmar y guardar** para aplicarlas. Para desactivar ese filtro, guarda la lista vacía. Los demás filtros siguen aplicándose. Si añades una red al filtro de consola de la aplicación que el equipo solo permite en parte, la revisión indica qué direcciones tendrán acceso.
 
-### Claves de Autenticación:
+En los ajustes de la aplicación puedes ver si el equipo tiene activo el filtro para claves de servidor. Solo el propietario puede consultar la lista del equipo desde **Ajustes de autenticación**. Si configuras en una clave una red total o parcialmente fuera de esa lista, podrás guardarla y verás un aviso. Solo las direcciones permitidas por ambos filtros podrán usar la clave.
 
-En esta vista también podremos consultar nuestras claves de autenticación con el servidor, necesarias para la integración del [SDK de TwinPush](https://developers.twinpush.com/developers) en las aplicaciones.
+### Claves de API
 
-* **Subdominio**: Mostrará el subdominio que debemos configurar en la integración del SDK, customizado en el caso de clientes Enterprise.
-* **Application ID**: Identificador de Aplicación de TwinPush.
-* **API Key**: Parámetro de autenticación para la Aplicación y su conexión con el servidor de TwinPush.
-* **API Key Creator**: Parámetro de autenticación para la creación y envío de notificaciones desde otro servidor.
+En **Ajustes → Datos de integración** encontrarás el subdominio y el identificador de la aplicación (App ID). El panel **Claves de API** muestra las claves activas o pendientes de esa aplicación. Usa **Claves de aplicación** para el SDK móvil, por ejemplo, para registrar dispositivos. Usa **Claves de servidor** en tus integraciones para enviar notificaciones, consultar dispositivos o leer informes. Las antiguas *API Key* y *API Key Creator* conservan su valor y sus permisos tras la migración.
 
+El propietario de la aplicación y el rol Administrador pueden gestionar claves. Si usas un rol personalizado, el permiso **Claves de autenticación** permite consultar los detalles y **Gestionar claves de API** permite gestionarlas. Solo puedes conceder permisos que tengas en esa aplicación.
 
-[![](https://i.imgur.com/cANApZkl.png)](https://i.imgur.com/cANApZk.png)
+1. En **Claves de API**, pulsa **Editar** y luego **Crear clave** en el panel del tipo que necesitas.
+2. Dale un nombre que identifique la integración, selecciona los permisos y, si procede, introduce las IP o redes CIDR permitidas, una por línea. Un campo de IP vacío deja la clave sin restricciones propias.
+3. Elige la fecha de caducidad y pulsa **Guardar**. Si dejas la fecha vacía al crearla, se aplica la duración predeterminada de ese tipo. La clave es válida hasta el final de la fecha indicada en UTC.
+4. Abre la fila de la clave pendiente, pulsa **Mostrar clave** y confirma. Esto la activa. Copia el valor completo y guárdalo antes de cerrar el detalle. Solo se muestra una vez. Después podrás identificarla por su prefijo.
 
+Para fijar la **Caducidad predeterminada**, pulsa el lápiz del panel de claves de aplicación o de servidor. Introduce la duración en días o déjala vacía para emitir claves sin caducidad por defecto. Necesitas también el permiso de ajustes de aplicación. El cambio se aplica a las claves nuevas de ese tipo.
 
+Para sustituir una clave activa, abre su detalle y pulsa **Rotar**. Se crea una clave pendiente con los mismos permisos y redes. Muestra y copia la nueva, actualiza la integración y comprueba que funciona antes de **Revocar** la anterior. La revocación corta el acceso de inmediato. También puedes revocar una clave caducada para ocultarla del listado y consultarla después con **Mostrar claves revocadas**.
 
 ### Gestión de Equipo:
-TwinPush permite la gestión de las personas que tendrán acceso a tu aplicación. La invitación se realiza introduciendo el email de la persona a la que deseemos dar acceso y TwinPush se encargará de enviar un email al invitado indicándole los pasos a seguir para acceder a la aplicación.
+
+Para dar acceso a una aplicación, abre **Ajustes → Equipo → Añadir nuevo usuario**, introduce el correo, selecciona el rol y pulsa **Invitar**. TwinPush enviará la invitación por correo. En el mismo panel puedes cambiar el rol o retirar el acceso a esa aplicación. Para revisar todas las aplicaciones de una persona o cambiar cómo inicia sesión, consulta [Usuarios del equipo](#usuarios-del-equipo).
 
 [![](https://i.imgur.com/9JLxmO3l.png)](https://i.imgur.com/9JLxmO3.png)
 
 
 #### Roles de usuario
-Hay cuatro roles de usuarios que el propietario o los administradores de la cuenta puede elegir para cada miembro de su equipo: Invitado, Redactor, Usuario o Administrador.
+Los roles predefinidos de aplicación son Invitado, Redactor, Usuario y Administrador.
 
 
 **Invitado**: los usuarios invitados tienen acceso a:
@@ -509,8 +521,8 @@ Hay cuatro roles de usuarios que el propietario o los administradores de la cuen
 **Administrador**:  los usuarios administradores tienen el control total de la aplicación y pueden además acceder a:
 
 * Visualizar contenido protegido
-* Ajustes de aplicación, incluyendo la consulta de API Keys y configuración de FCM, HMS o APNS.
-* Claves de autenticación, para autenticar el acceso de la App móvil (SDK) y el API de TwinPush.
+* Ajustes de aplicación y configuración de FCM, HMS o APNS.
+* Gestión de claves de API de la aplicación y del servidor.
 * Gestión del equipo, pueden invitar nuevos usuarios, editar roles de usuarios existentes y revocar accesos de otros usuarios.
 
 [![](https://i.imgur.com/OlK5Z19l.png)](https://i.imgur.com/OlK5Z19.png)
@@ -699,12 +711,12 @@ Independientemente de la forma que utilices para configurar la autenticación, e
 
   - **Solo usuario y contraseña:** Solo se permite el acceso mediante el formulario tradicional de inicio de sesión.
 
-  - **Usuario y contraseña o SAML:** Permite al usuario elegir entre autenticación tradicional o mediante SAML/SSO.
+  - **Usuario y contraseña o SAML:** El equipo admite ambos métodos. El propietario puede exigir SAML a personas concretas desde [Usuarios del equipo](#usuarios-del-equipo).
 
   - **Solo SAML:** Obliga a todos los usuarios a autenticarse exclusivamente a través de SAML/SSO.
 
 
-> **Nota importante:** la primera vez que configures el acceso mediante SAML/SSO, selecciona el modo de autenticación **Usuario y contraseña o SAML**. Realiza las pruebas necesarias y asegúrate de que puedes acceder correctamenta a tu cuenta y a los **Ajustes de autenticación** usando SSO. Solo entonces, si lo deseas, podrás cambiar este ajuste a **Solo SAML**.
+> **Nota importante:** la primera vez que configures el acceso mediante SAML/SSO, selecciona el modo de autenticación **Usuario y contraseña o SAML**. Realiza las pruebas necesarias y asegúrate de que puedes acceder correctamente a tu cuenta y a los **Ajustes de autenticación** usando SSO. Solo entonces, si lo deseas, podrás cambiar este ajuste a **Solo SAML**.
 
 
 [![](https://i.imgur.com/nD3LXs5l.png)](https://i.imgur.com/nD3LXs5.png)
@@ -790,3 +802,18 @@ Para realizar la prueba, cierra la sesión actual e intenta iniciar sesión desd
 
 [![](https://i.imgur.com/ApG1CnVl.png)](https://i.imgur.com/ApG1CnV.png)
 
+### Usuarios del equipo
+
+Como propietario, abre el menú de usuario de la esquina superior derecha y selecciona **Usuarios del equipo**. Busca a la persona por nombre o correo y abre su ficha. Verás sus métodos de acceso, el estado del segundo factor y las aplicaciones del equipo a las que tiene acceso, con su rol en cada una.
+
+#### Exigir SAML a una persona
+
+1. En **Ajustes de autenticación**, comprueba que el modo del equipo es **Usuario y contraseña o SAML** y que esa persona puede iniciar sesión con el proveedor de identidad.
+2. En su ficha de **Usuarios del equipo**, pulsa **Editar métodos de acceso**. Deja marcado el proveedor **SAML**, desmarca **Usuario y contraseña** y pulsa **Guardar cambios**.
+3. Pídele que abra una ventana privada e inicie sesión en un subdominio del equipo con el proveedor SAML. Para volver a permitirle la contraseña, marca de nuevo **Usuario y contraseña** y guarda los cambios.
+
+La selección se aplica a esa persona en los subdominios del equipo. En modo mixto, el formulario de contraseña sigue visible para el equipo y rechaza el acceso de quienes solo tienen SAML. Solo puedes habilitar para una persona los métodos que permite el equipo. Si desmarcas todos, la persona no podrá iniciar sesión en ese equipo, aunque conserve sus roles en las aplicaciones.
+
+#### Retirar el acceso al equipo
+
+Para dar de baja a alguien en todo el equipo, en su ficha pulsa **Retirar acceso al equipo**, revisa las aplicaciones afectadas y confirma con **Retirar acceso**. Se retiran sus accesos a los subdominios y aplicaciones del equipo, incluidas las invitaciones pendientes. Si la persona es propietaria de una aplicación del equipo, primero debes transferirla. Si nunca ha iniciado sesión y este era su último acceso, también podría eliminarse la cuenta sin uso.

@@ -438,7 +438,7 @@ According to the number of users registered in TwinPush this task could be heavy
 
 ## Settings
 
-In the Settings screen you have access to the configuration parameter of your Application, the authentication keys used for the integration and to mage your own team.
+In application settings you can configure console access, manage the API keys your integrations use and invite people to work on the application.
 
 ### Application Details:
 You can modify here basic information of your App, such as:
@@ -472,36 +472,50 @@ You can modify here basic information of your App, such as:
     * Only from web console: creating and sending broadcast notifications is permitted only through the web console and it will not be possible via the API.
     * Do not allow: creating and sending notifications of this type is not allowed.
 
-* **Whitelisted IPs for console access**: Set here **the whitelist of public IP addresses** that will be able to access the TwinPush Web Console. Enter each IP address, then press the Enter key before typing the next IP. Delete a configured IP by clicking on the X to the left. You can use CIDR notation for subnet ranges. TwinPush will always suggest your own current IP address and also the IP addresses you have configured in other APPs in your TwinPush account. When you have completed the whitelist, click the Update button.
+### IP filters
 
-[![](https://i.imgur.com/TYbOcftl.png)](https://i.imgur.com/TYbOcft.png)
+TwinPush has separate IP lists for console access and API requests. Use the public outbound IP that TwinPush sees. For example, your browser might connect through the office VPN, while notification requests come from your server’s outbound IP.
 
-**Important:** The IP addresses in the list must be public or external IPs; private or internal network IPs should not be used.
-If your own IP is dynamic, which is the case in most instances, make sure to include the range of public IPs used by your organization.
+| What to restrict | Where to configure it | What it covers |
+| --- | --- | --- |
+| The team console | User menu → **Authentication settings** → **Team IP filter** | Console access on every subdomain belonging to the team, including sign-in. API requests and public routes such as rich notifications are exempt. |
+| One application in the console | Application **Settings** → **Application IP filter** | Console access to that application. If the team console filter is enabled, both lists must allow the address. |
+| The team’s server keys | User menu → **Authentication settings** → **IP filter for server keys** | Server keys for every application in the team, including migrated server keys. SDK keys and device requests that do not use an API key are exempt from this filter. |
+| One API key | Application **Settings** → **API keys** → **Edit** → select the key → **Edit** | Requests using that key. For a server key, the team’s server-key filter also applies. |
 
+The team owner configures both filters in **Authentication settings**. To change one application’s console filter, you need settings permission for that application.
 
-### Authentication Keys:
+1. Open the console filter or the team’s server-key filter and select **Edit**.
+2. Enter one IPv4 address, IPv6 address or CIDR range per line. For console access, include your current IP or a range that covers it. For server keys, enter the outbound IPs of your servers.
+3. Select **Review changes** and check the addresses being added and removed. Select **Back to editing** to make a correction or **Confirm and save** to apply the list. To disable that filter, save an empty list. Other filters still apply. If the team allows only part of a network you add to an application’s console filter, the review shows which addresses will have access.
 
-In this section you can set and check your authentication keys with the server, these keys are needed by the integration of your App with [TwinPush SDK](https://developers.twinpush.com/developers).
+Application settings show whether the team’s server-key filter is enabled. Only the team owner can view the team list in **Authentication settings**. If a network on a key falls wholly or partly outside that list, you can still save the key. Its details show a warning. Only addresses allowed by both filters can use the key.
 
-* **Sub-domain**: Here it's shown the subdomain we have to set in the integration with the SDK, it can be customized to Enterprise customers.
-* **Application ID**: TwinPush identifier of you App.
-* **API Key**: Authentication parameter for your App while connecting to TwinPush server.
-* **API Key Creator**: Authentication parameter needed to create and send notifications from another server.
+### API keys
 
+Open **Settings → Integration details** to find the subdomain and application identifier (App ID). The **API keys** panel lists this application’s active and pending keys. Use **Application keys** in the mobile SDK, for example to register devices. Use **Server keys** in your server integrations to send notifications, look up devices or read reports. Migrated *API Key* and *API Key Creator* credentials keep their values and permissions.
 
-[![](https://i.imgur.com/gkkL1Fwl.png)](https://i.imgur.com/gkkL1Fw.png)
+The application owner and users with the **Admin** role can manage keys. For custom roles, **Authentication keys** grants access to key details and **Manage API keys** allows key management. You can only grant permissions you have for that application.
 
+1. In **API keys**, select **Edit**, then **Create key** in the panel for the type you need.
+2. Name the key so you can identify the integration, select its permissions and, if needed, enter the allowed IPs or CIDR ranges, one per line. An empty IP field adds no key-specific restriction.
+3. Choose an expiry date and select **Save**. If you leave the date blank when creating a key, the default lifetime for that type applies. The key is valid through the end of the selected date in UTC.
+4. Open the pending key’s row, select **Show key** and confirm. This activates the key. Copy and store the full value before closing the details. It is shown only once. You can identify it later by its prefix.
+
+To set the **Default lifetime**, select the pencil in the application or server keys panel. Enter the number of days or leave it blank to issue keys without a default expiry. This also requires application settings permission. The change applies to new keys of that type.
+
+To replace an active key, open its details and select **Rotate**. This creates a pending key with the same permissions and networks. Reveal and copy the replacement, update your integration, and verify that it works before selecting **Revoke** on the old key. Revocation cuts off access immediately. You can also revoke an expired key to hide it from the list. Select **Show revoked keys** to see it again.
 
 ### Team Management:
-TwinPush allows you to manage your own team to access to TwinPush platform. To invite a new member, just click on Add new member and write his or her email address, TwinPush will send him or her an invitation email with instructions on how to get access to the platform.
+
+To grant access to one application, open **Settings → Team → Add new member**, enter the person’s email address, select a role and click **Invite**. TwinPush sends the invitation by email. In the same panel you can change the role or remove access to that application. To review all the applications a person can access or change how they sign in, see [Team users](#team-users).
 
 [![](https://i.imgur.com/1x9WJAcl.png)](https://i.imgur.com/1x9WJAc.png)
 
 
 
 #### User roles
-There are three user roles that the account owner or account administrators can set to each member of your team: Guest, User or Administrator.
+The built-in application roles are Guest, Writer, User and Admin.
 
 **Guest**: Guest users have access to:
 
@@ -518,11 +532,11 @@ There are three user roles that the account owner or account administrators can 
 
 * Send Push notifications, can notifications and activate campaigns.
 
-**Administrator**: Administrators have total control of the App and they can also access to:
+**Admin**: App administrators can also access the following features.
 
 * View protected content.
-* Application settings, including viewing API Keys and configure FCM, HMS or APNS.
-* Authentication keys, to authenticate the mobile App (SDK) and TwinPush API.
+* Application settings and FCM, HMS or APNS configuration.
+* Management of application and server API keys.
 * Team Management, they can add new users, edit user roles of existing users and revoke access to other users.
 
 [![](https://i.imgur.com/vgd993ul.png)](https://i.imgur.com/vgd993u.png)
@@ -705,15 +719,15 @@ Regardless of the configuration method you choose, you will need to complete the
 
   This defines how users will access TwinPush from the login screen:
 
-  - **Username and password only:** Only traditional login form is available.
+  - **Password only:** Only traditional login form is available.
 
-  - **Username and password or SAML:** Users can choose to log in with their TwinPush credentials or via SAML/SSO.
+  - **Password or SAML:** The team allows both methods. The owner can require SAML for individuals in [Team users](#team-users).
 
   - **SAML only:** All users must authenticate exclusively via SAML/SSO.
 
 
 > **Important note:**  
-> When configuring SAML/SSO access for the first time, select **Username and password or SAML** as the authentication mode.  
+> When configuring SAML/SSO access for the first time, select **Password or SAML** as the authentication mode.
 > Perform your tests and confirm that you can successfully access your account and the **Authentication Settings** using SSO.  
 > Only then, if desired, switch the mode to **SAML only**.
 
@@ -721,7 +735,7 @@ Regardless of the configuration method you choose, you will need to complete the
 [![](https://i.imgur.com/gJhuw2xl.png)](https://i.imgur.com/gJhuw2x.png)
 
 
-In the following image, you can see the TwinPush login page showing the configured **Provider Name** and the selected **"Username and password or SAML"** authentication mode.
+In the following image, you can see the TwinPush login page showing the configured **Provider Name** and the selected **"Password or SAML"** authentication mode.
 
 
 [![](https://i.imgur.com/oAWYlFZl.png)](https://i.imgur.com/oAWYlFZ.png)
@@ -788,7 +802,7 @@ Once all fields have been completed and the configuration has been saved, a summ
 Once your identity provider has been configured and the changes saved, it is recommended to perform a login test using SAML to verify that everything is working correctly.
 
 > **Important:**  
-> During the initial configuration, always select the **Username and password or SAML** authentication mode.  
+> During the initial configuration, always select the **Password or SAML** authentication mode.
 > This will allow you to continue accessing TwinPush with your traditional credentials in case the SAML integration fails.  
 > If you select **SAML only** right away and there is an error in the configuration, you may lose access to your account.  
 >  
@@ -797,3 +811,19 @@ Once your identity provider has been configured and the changes saved, it is rec
 To perform the test, log out of your current session and try signing in from the main TwinPush login page by selecting the SSO option with the configured provider name.
 
 [![](https://i.imgur.com/ApG1CnVl.png)](https://i.imgur.com/ApG1CnV.png)
+
+### Team users
+
+As the team owner, open the user menu in the upper right and select **Team users**. Search by name or email and open the person’s details. You can see their sign-in methods, two-factor authentication status, and the team applications they can access with their role in each.
+
+#### Require SAML for one person
+
+1. In **Authentication settings**, check that the team uses **Password or SAML** and that this person can sign in through the identity provider.
+2. Open the person’s entry in **Team users** and select **Edit sign-in methods**. Leave the **SAML** provider selected, clear **Email and password**, then select **Save Changes**.
+3. Ask the person to open a private browser window and sign in to a team subdomain through the SAML provider. To restore password access, select **Email and password** again and save.
+
+The selection applies to this person on the team’s subdomains. In mixed mode, the team sign-in page still shows the password form. It rejects password sign-in for people restricted to SAML. You can only select methods that the team allows. Clearing all methods prevents the person from signing in to this team, even if they still have application roles.
+
+#### Remove team access
+
+To remove someone from the entire team, open their details, select **Remove team access**, review the affected applications and confirm with **Remove access**. This removes access to the team’s subdomains and applications, including pending invitations. If the person owns an application in the team, transfer it first. If the person has never signed in and this was their last access, the unused account may also be deleted.
