@@ -122,10 +122,12 @@ Each notification must have one (and only one) target parameter that defines wic
 POST /apps/${app_id}/notifications
 ```
 
-**Headers:** To create notifications it is required to include the Application _Creator Token_ header.
+**Headers**
+
+Use a server API key with the `notifications_send` permission.
 
 ```bash
-X-TwinPush-REST-API-Key-Creator: ${REST_API_TOKEN_CREATOR}
+X-TwinPush-REST-API-Token: ${SERVER_API_KEY}
 Content-Type: application/json; charset: utf-8
 ```
 
@@ -336,7 +338,7 @@ Notification with multiple target by alias:
 
 ```bash
 curl -X POST \
-  -H "X-TwinPush-REST-API-Key-Creator: ${REST_API_TOKEN_CREATOR}" \
+  -H "X-TwinPush-REST-API-Token: ${SERVER_API_KEY}" \
   -H "Content-Type: application/json; charset: utf-8" \
   -d '{
       "alert": "Test!",
@@ -349,7 +351,7 @@ curl -X POST \
 
 ### Response
 
-It will return an array of notifications with a single object that represents the created notification:
+A successful response contains an array with the created notification:
 
 **Example response**
 
@@ -391,22 +393,25 @@ Removes a notification from the system and from all users' inboxes. Any delivery
 DELETE /apps/${app_id}/notifications/${notification_id}
 ```
 
-**Headers:** To remove notifications it is required to include the Application _Creator Token_ header.
+**Headers**
+
+Use a server API key with the `notifications_delete` permission.
 
 ```bash
-X-TwinPush-REST-API-Key-Creator: ${REST_API_TOKEN_CREATOR}
+X-TwinPush-REST-API-Token: ${SERVER_API_KEY}
 ```
 
 __Example request__
 
 ```bash
 curl -X DELETE \
-  http://{{subdomain}}.twinpush.com/api/v2/apps/12mj18sja89/notifications/8a2bdm1d50
+  -H "X-TwinPush-REST-API-Token: ${SERVER_API_KEY}" \
+  "https://app.twinpush.com/api/v2/apps/${app_id}/notifications/${notification_id}"
 ```
 
 ### Response
 
-It will return an OK (HTTP 200) code if request is successful or a NotFound (HTTP 404) if notification can not be found.
+TwinPush returns HTTP 200 on success or HTTP 404 if it cannot find the notification.
 
 ## <span class="label label-success">GET</span> report
 

@@ -102,6 +102,8 @@ For each request you make to the this API, we will return an HTTP status code. F
 
 * <span class="label label-success">200</span> Success. The object was found, created, updated or deleted successfully.
 
+* <span class="label label-warning">403</span> Forbidden. Check the error type for the reason.
+
 * <span class="label label-warning">404</span> The object you're looking for doesn't exist.
 
 * <span class="label label-warning">402</span> Not authorized to view this object.
@@ -113,24 +115,26 @@ For each request you make to the this API, we will return an HTTP status code. F
 * <span class="label label-important">500</span> Server Error (hopefully not!). This means our server has some sort of problem while processing the request.
 
 # Common error messages
-When an error in a request occurred, in addition to the HTTP error code, the system will try to return a detailed error message to help the developer to debug its integration.
-The details of the error will be returned as a JSON String in the response body with the following format:
 
-```javascript
+Use `errors.type` to handle errors in your integration. The `errors.message` field gives more detail. For example, when a valid API key has permission for the operation but the source IP is blocked, TwinPush returns HTTP 403 with a body like this one.
+
+```json
 {
   "errors": {
-    "type": "ErrorType"
-    "message": "Detailed error message",
+    "type": "SourceIpNotAllowed",
+    "message": "The source IP address 198.51.100.27 is not allowed for this API key."
   }
 }
 ```
+
+The address in the message is the source IP TwinPush sees. If your integration connects through a proxy or NAT gateway, check its outbound IP. Check the key’s IP filter and, for server keys, the team’s server-key IP filter. Each enabled filter must allow the address.
 
 The possible errors returned by the API Web Services are listed below:
 
 | Code 	| Error Type             	| Description
 |------	|------------------------	|---------------------------------------------------------
-| 403  	| InvalidToken           	| API Key Token is not valid or does not match with App ID
-| 403  	| InvalidCreatorToken    	| Creator API Key Token is not valid or does not match with App ID
+| 403 | InvalidToken | The API key is invalid for this application or lacks permission for this operation.
+| 403 | SourceIpNotAllowed | The source IP is blocked by the IP filter on the key or, for a server key, its team.
 | 404  	| AppNotFound            	| Application not found for given application_id
 | 404  	| DeviceNotFound         	| Device not found for given device_id
 | 404  	| NotificationNotFound   	| Notification not found for given notification_id
@@ -139,3 +143,5 @@ The possible errors returned by the API Web Services are listed below:
 | 422  	| DeviceNotCreated       	| Some of the parameters given when trying to register a device is not valid
 | 422  	| DeviceNotUpdated       	| Some of the parameters given when trying to update a device info is not valid
 | 422  	| InvalidProperty        	| The type or the value given when trying to assign a device property is not valid
+
+Both authentication headers return the same errors for notification creation and deletion. Clients that previously handled `InvalidCreatorToken` should handle `InvalidToken` for credential or permission errors and `SourceIpNotAllowed` for IP restrictions.
