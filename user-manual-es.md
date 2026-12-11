@@ -618,7 +618,7 @@ Para enviar notificaciones Push usando los servicios móviles de Huawei (HMS), s
 [![](https://i.imgur.com/ufchj7El.png)](https://i.imgur.com/ufchj7E.png)
 
 
-## Ajustes de autenticación
+## Ajustes de Autenticación
 
 Desde los ajustes de autenticación, el propietario de la cuenta TwinPush con dominio propio, puede configurar los filtros de acceso por IP, exigir la autenticación en dos factores y configurar la autenticación mediante SAML (SSO).
 
@@ -672,7 +672,7 @@ Pulsa sobre **Revisar cambios** para continuar con la configuración.
 Para desactivar el filtro a nivel de equipo, deja vacía la lista de redes permitidas.
 
 
-### Autenticación en dos factores
+### Autenticación en dos factores obligatoria
 
 El propietario del equipo puede exigir el uso de la autenticación en dos factores (2FA) a todos los usuarios que accedan mediante contraseña a los subdominios del equipo, incluido el propio propietario.
 
@@ -683,8 +683,6 @@ Para activar esta opción, marca la casilla **Exigir autenticación en dos facto
 Los usuarios que todavía no tengan activada la autenticación en dos factores deberán configurarla desde **Mi cuenta** antes de poder acceder al resto de la consola.
 
 Este requisito no se aplica a las sesiones iniciadas mediante SAML (SSO).
-
-
 
 
 

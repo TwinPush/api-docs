@@ -633,7 +633,7 @@ In order to send Push notifications using the Huawei Mobile Services (HMS) you w
 
 
 
-## Authentication settings
+## Authentication Settings
 
 From the authentication settings, the owner of a TwinPush account with a custom domain can configure IP access filters, require two-factor authentication, and configure SAML (SSO) authentication.
 
@@ -686,7 +686,7 @@ Click **Review changes** to continue with the configuration.
 
 To disable the team-level filter, leave the list of allowed networks empty.
 
-### Two-factor authentication
+### Mandatory two-factor authentication
 
 The team owner can require two-factor authentication (2FA) for all users accessing the team subdomains with a password, including the owner.
 
