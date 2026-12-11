@@ -618,6 +618,77 @@ Para enviar notificaciones Push usando los servicios móviles de Huawei (HMS), s
 [![](https://i.imgur.com/ufchj7El.png)](https://i.imgur.com/ufchj7E.png)
 
 
+## Ajustes de autenticación
+
+Desde los ajustes de autenticación, el propietario de la cuenta TwinPush con dominio propio, puede configurar los filtros de acceso por IP, exigir la autenticación en dos factores y configurar la autenticación mediante SAML (SSO).
+
+
+[![](https://i.imgur.com/w0ZBJefl.png)](https://i.imgur.com/w0ZBJef.png)
+
+
+Al entrar en los ajustes de autenticación se presentan las distintas configuraciones
+
+
+[![](https://i.imgur.com/qRo1lACl.png)](https://i.imgur.com/qRo1lAC.png)
+
+### Ámbito de los filtros por IP
+
+TwinPush permite restringir por dirección IP tanto el acceso a la consola como el uso de las claves de API de servidor.
+
+Los filtros por IP de acceso a la consola pueden configurarse a nivel de aplicación y a nivel de equipo, tal y como se describe en la sección [Filtros por IP](#filtros-por-ip).
+
+El siguiente esquema muestra el ámbito de aplicación de los distintos filtros por IP
+
+[![](https://i.imgur.com/dJY21kLl.png)](https://i.imgur.com/dJY21kL.png)
+
+### Filtro por IP del equipo
+
+Permite restringir por dirección IP el acceso de los usuarios del equipo a todas las secciones de la consola en todos los subdominios del equipo. Este filtro tiene prioridad sobre los filtros por IP de las aplicaciones y no afecta al acceso a la API ni a las rutas públicas.
+
+Para configurar el filtro, pulsa sobre **Editar** e introduce las direcciones IP o rangos de red permitidos, uno por línea. Se admiten direcciones IPv4, IPv6 y redes en formato CIDR.
+
+
+[![](https://i.imgur.com/NDWb3hvl.png)](https://i.imgur.com/NDWb3hv.png)
+
+Es necesario incluir tu dirección IP actual o un rango que la contenga. Pulsa sobre **Revisar cambios** para continuar con la configuración.
+
+Para desactivar el filtro, deja vacía la lista de redes permitidas.
+
+Al configurar un filtro por IP en una aplicación, TwinPush muestra un aviso si alguna de las direcciones o redes introducidas no está permitida por el filtro del equipo.
+
+
+### Filtro por IP para claves de servidor
+
+Permite restringir por dirección IP el uso de las claves de API de servidor de todas las aplicaciones del equipo, incluidas las claves migradas.
+
+Cada clave de servidor puede disponer de su propio filtro por IP. Si ambos filtros están configurados, la dirección IP de origen debe estar permitida por ambos.
+
+Para configurar el filtro, pulsa sobre **Editar** e introduce las direcciones IP o redes de salida de tus servidores, una por línea. Se admiten direcciones IPv4, IPv6 y redes en formato CIDR.
+
+[![](https://i.imgur.com/Hs27jbKl.png)](https://i.imgur.com/Hs27jbK.png)
+
+Pulsa sobre **Revisar cambios** para continuar con la configuración.
+
+Para desactivar el filtro a nivel de equipo, deja vacía la lista de redes permitidas.
+
+
+### Autenticación en dos factores
+
+El propietario del equipo puede exigir el uso de la autenticación en dos factores (2FA) a todos los usuarios que accedan mediante contraseña a los subdominios del equipo, incluido el propio propietario.
+
+Para activar esta opción, marca la casilla **Exigir autenticación en dos factores** y pulsa sobre **Guardar cambios**.
+
+[![](https://i.imgur.com/q1es3PRl.png)](https://i.imgur.com/q1es3PR.png)
+
+Los usuarios que todavía no tengan activada la autenticación en dos factores deberán configurarla desde **Mi cuenta** antes de poder acceder al resto de la consola.
+
+Este requisito no se aplica a las sesiones iniciadas mediante SAML (SSO).
+
+
+
+
+
+
 ## Autenticación con SAML/SSO
 
 TwinPush cuenta con integración con SAML para la autenticación mediante SSO (Single Sign-On) a través de Proveedores de Identidad (IdP) como Microsoft Entra ID, Google Workspace, entre otros.

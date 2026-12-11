@@ -633,6 +633,75 @@ In order to send Push notifications using the Huawei Mobile Services (HMS) you w
 
 
 
+## Authentication settings
+
+From the authentication settings, the owner of a TwinPush account with a custom domain can configure IP access filters, require two-factor authentication, and configure SAML (SSO) authentication.
+
+[![](https://i.imgur.com/YEt8dvBl.png)](https://i.imgur.com/YEt8dvB.png)
+
+When accessing the authentication settings, the following configuration options are available
+
+
+[![](https://i.imgur.com/EK0x14El.png)](https://i.imgur.com/EK0x14E.png)
+
+### Scope of IP filters
+
+TwinPush allows you to restrict both console access and the use of server API keys by IP address.
+
+IP filters for console access can be configured at both the application and team levels, as described in the [IP Filters](#ip-filters) section.
+
+The following diagram illustrates the scope of the different IP filters
+
+
+[![](https://i.imgur.com/QUw0bqil.png)](https://i.imgur.com/QUw0bqi.png)
+
+### Team IP filter
+
+Allows you to restrict team users' access by IP address to all sections of the console across all team subdomains. This filter takes precedence over application-level IP filters and does not affect API access or public routes.
+
+To configure the filter, click **Edit** and enter the allowed IP addresses or network ranges, one per line. IPv4 addresses, IPv6 addresses, and networks in CIDR notation are supported.
+
+
+
+[![](https://i.imgur.com/HYDhMocl.png)](https://i.imgur.com/HYDhMoc.png)
+
+Make sure to include your current IP address or a range that covers it. Click **Review changes** to continue with the configuration.
+
+To disable the filter, leave the list of allowed networks empty.
+
+When configuring an application IP filter, TwinPush displays a warning if any of the addresses or networks entered are not allowed by the team IP filter.
+
+
+### IP filter for server keys
+
+Allows you to restrict the use of server API keys by IP address across all applications in the team, including migrated keys.
+
+Each server key can have its own IP filter. If both filters are configured, the source IP address must be allowed by both.
+
+To configure the filter, click **Edit** and enter the outbound IP addresses or networks of your servers, one per line. IPv4 addresses, IPv6 addresses, and networks in CIDR notation are supported.
+
+[![](https://i.imgur.com/z7fF5vDl.png)](https://i.imgur.com/z7fF5vD.png)
+
+Click **Review changes** to continue with the configuration.
+
+To disable the team-level filter, leave the list of allowed networks empty.
+
+### Two-factor authentication
+
+The team owner can require two-factor authentication (2FA) for all users accessing the team subdomains with a password, including the owner.
+
+To enable this option, select the **Require two-factor authentication** checkbox and click **Save Changes**.
+
+[![](https://i.imgur.com/yxZPdXil.png)](https://i.imgur.com/yxZPdXi.png)
+
+Users who have not yet enabled two-factor authentication must configure it from **My account** before they can access the rest of the console.
+
+This requirement does not apply to sessions signed in through SAML (SSO).
+
+
+
+
+
 ## SAML/SSO Authentication
 
 TwinPush includes integration with SAML for Single Sign-On (SSO) authentication using Identity Providers (IdPs) such as Microsoft Entra ID, Google Workspace, and others.
