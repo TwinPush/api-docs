@@ -922,18 +922,42 @@ Para realizar la prueba, cierra la sesión actual e intenta iniciar sesión desd
 
 [![](https://i.imgur.com/ApG1CnVl.png)](https://i.imgur.com/ApG1CnV.png)
 
-### Usuarios del equipo
 
-Como propietario, abre el menú de usuario de la esquina superior derecha y selecciona **Usuarios del equipo**. Busca a la persona por nombre o correo y abre su ficha. Verás sus métodos de acceso, el estado del segundo factor y las aplicaciones del equipo a las que tiene acceso, con su rol en cada una.
 
-#### Exigir SAML a una persona
+## Usuarios del equipo
+
+El propietario de una cuenta TwinPush con subdominio propio puede consultar y gestionar de forma centralizada los usuarios de su equipo.
+
+Para acceder a esta sección, abre el menú de usuario de la esquina superior derecha y selecciona **Usuarios del equipo**.
+
+[![](https://i.imgur.com/WiaQnPEl.png)](https://i.imgur.com/WiaQnPE.png)
+
+El listado muestra el nombre y correo electrónico de cada usuario, el estado de la autenticación en dos factores (2FA), los métodos de acceso permitidos y el número de aplicaciones del equipo a las que tiene acceso.
+
+Puedes buscar a un usuario por su nombre o dirección de correo electrónico.
+
+[![](https://i.imgur.com/9wL56wWl.png)](https://i.imgur.com/9wL56wW.png)
+
+Pulsa sobre el nombre del usuario para acceder a su ficha, donde podrás consultar la siguiente información:
+
+* **Detalles de accesos**: fecha y hora del último inicio de sesión, dirección IP del último inicio de sesión, IP actual y número total de accesos.
+* **Métodos de acceso permitidos**: métodos de autenticación habilitados para el usuario y estado de la autenticación en dos factores.
+* **Aplicaciones del equipo**: aplicaciones a las que tiene acceso el usuario y el rol asignado en cada una.
+
+[![](https://i.imgur.com/QX4fTwUl.png)](https://i.imgur.com/QX4fTwU.png)
+
+### Exigir SAML a una persona
 
 1. En **Ajustes de autenticación**, comprueba que el modo del equipo es **Usuario y contraseña o SAML** y que esa persona puede iniciar sesión con el proveedor de identidad.
 2. En su ficha de **Usuarios del equipo**, pulsa **Editar métodos de acceso**. Deja marcado el proveedor **SAML**, desmarca **Usuario y contraseña** y pulsa **Guardar cambios**.
-3. Pídele que abra una ventana privada e inicie sesión en un subdominio del equipo con el proveedor SAML. Para volver a permitirle la contraseña, marca de nuevo **Usuario y contraseña** y guarda los cambios.
+3. Pídele que abra una ventana de navegación privada e inicie sesión en un subdominio del equipo con el proveedor SAML. Para volver a permitirle el acceso mediante contraseña, marca de nuevo **Usuario y contraseña** y guarda los cambios.
 
-La selección se aplica a esa persona en los subdominios del equipo. En modo mixto, el formulario de contraseña sigue visible para el equipo y rechaza el acceso de quienes solo tienen SAML. Solo puedes habilitar para una persona los métodos que permite el equipo. Si desmarcas todos, la persona no podrá iniciar sesión en ese equipo, aunque conserve sus roles en las aplicaciones.
+La selección se aplica a esa persona en todos los subdominios del equipo. En modo mixto, el formulario de contraseña sigue visible para el equipo, pero rechaza el acceso de quienes solo tienen habilitado SAML. Solo puedes habilitar para una persona los métodos de acceso que permite el equipo. Si desmarcas todos, la persona no podrá iniciar sesión en ese equipo, aunque conserve sus roles en las aplicaciones.
 
-#### Retirar el acceso al equipo
+### Retirar el acceso al equipo
 
-Para dar de baja a alguien en todo el equipo, en su ficha pulsa **Retirar acceso al equipo**, revisa las aplicaciones afectadas y confirma con **Retirar acceso**. Se retiran sus accesos a los subdominios y aplicaciones del equipo, incluidas las invitaciones pendientes. Si la persona es propietaria de una aplicación del equipo, primero debes transferirla. Si nunca ha iniciado sesión y este era su último acceso, también podría eliminarse la cuenta sin uso.
+Para dar de baja a alguien en todo el equipo, en su ficha pulsa **Retirar acceso al equipo**, revisa las aplicaciones afectadas y confirma con **Retirar acceso**.
+
+Se retiran sus accesos a todos los subdominios y aplicaciones del equipo, incluidas las invitaciones pendientes. El usuario conserva los accesos que pueda tener a otros equipos de TwinPush.
+
+Si la persona es propietaria de una aplicación del equipo, primero debes transferir la propiedad de dicha aplicación. Si nunca ha iniciado sesión y este era su último acceso, también podría eliminarse la cuenta sin uso.

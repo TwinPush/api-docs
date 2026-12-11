@@ -929,18 +929,42 @@ To perform the test, log out of your current session and try signing in from the
 
 [![](https://i.imgur.com/ApG1CnVl.png)](https://i.imgur.com/ApG1CnV.png)
 
-### Team users
 
-As the team owner, open the user menu in the upper right and select **Team users**. Search by name or email and open the person’s details. You can see their sign-in methods, two-factor authentication status, and the team applications they can access with their role in each.
 
-#### Require SAML for one person
+## Team users
+
+The owner of a TwinPush account with a custom subdomain can centrally manage and review the users in their team.
+
+To access this section, open the user menu in the upper-right corner of the console and select **Team users**.
+
+[![](https://i.imgur.com/Fo8HmZbl.png)](https://i.imgur.com/Fo8HmZb.png)
+
+The list displays each user's name, email address, two-factor authentication (2FA) status, permitted sign-in methods, and the number of team applications they can access.
+
+You can search for a user by name or email address.
+
+[![](https://i.imgur.com/kGAzaOil.png)](https://i.imgur.com/kGAzaOi.png)
+
+Click on the user's name to open their details, where you can review the following information:
+
+* **Access details**: date and time of the last sign-in, last sign-in IP address, current IP address, and total sign-in count.
+* **Permitted sign-in methods**: authentication methods enabled for the user and two-factor authentication status.
+* **Team applications**: applications the user can access and their assigned role in each application.
+
+[![](https://i.imgur.com/49faX4cl.png)](https://i.imgur.com/49faX4c.png)
+
+### Require SAML for one person
 
 1. In **Authentication settings**, check that the team uses **Password or SAML** and that this person can sign in through the identity provider.
-2. Open the person’s entry in **Team users** and select **Edit sign-in methods**. Leave the **SAML** provider selected, clear **Email and password**, then select **Save Changes**.
-3. Ask the person to open a private browser window and sign in to a team subdomain through the SAML provider. To restore password access, select **Email and password** again and save.
+2. Open the person's entry in **Team users** and click **Edit sign-in methods**. Leave the **SAML** provider selected, clear **Email and password**, and click **Save Changes**.
+3. Ask the person to open a private browser window and sign in to a team subdomain through the SAML provider. To restore password access, select **Email and password** again and save the changes.
 
-The selection applies to this person on the team’s subdomains. In mixed mode, the team sign-in page still shows the password form. It rejects password sign-in for people restricted to SAML. You can only select methods that the team allows. Clearing all methods prevents the person from signing in to this team, even if they still have application roles.
+The selection applies to this person across all the team's subdomains. In mixed mode, the team sign-in page still displays the password form, but password sign-in is rejected for users restricted to SAML. You can only enable sign-in methods that the team allows. Clearing all methods prevents the person from signing in to this team, even if they still have application roles.
 
-#### Remove team access
+### Remove team access
 
-To remove someone from the entire team, open their details, select **Remove team access**, review the affected applications and confirm with **Remove access**. This removes access to the team’s subdomains and applications, including pending invitations. If the person owns an application in the team, transfer it first. If the person has never signed in and this was their last access, the unused account may also be deleted.
+To remove someone from the entire team, open their details, click **Remove team access**, review the affected applications, and confirm with **Remove access**.
+
+This removes access to all the team's subdomains and applications, including pending invitations. The user retains any access they may have to other TwinPush teams.
+
+If the person owns an application in the team, you must first transfer ownership of that application. If the person has never signed in and this was their last access, the unused account may also be deleted.
