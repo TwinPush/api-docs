@@ -441,40 +441,71 @@ According to the number of users registered in TwinPush this task could be heavy
 In application settings you can configure console access, manage the API keys your integrations use and invite people to work on the application.
 
 ### Application Details:
-You can modify here basic information of your App, such as:
+Here you can modify the basic information and settings of your app, such as:
+
+[![](https://i.imgur.com/hKLL326l.png)](https://i.imgur.com/hKLL326.png)
+
+* **Name**: The name of your app displayed in TwinPush.
+
+* **Subdomain**: The TwinPush subdomain to which the application belongs. This field is for informational purposes only and cannot be modified from this screen.
+
+* **Time Zone**: You can set the default time zone of your app. This setting affects how notification and campaign dates and times are displayed, as well as campaign scheduling. It does not affect previously scheduled notifications. You can also set a specific time zone for each campaign.
+
+* **Icon**: Upload an image that will identify your app in TwinPush.
+
+* **Default badge**: This parameter sets the number displayed over your app icon on iOS devices. The default value is +1.
+
+* **Default values**:
+    * Include new notifications in user inbox by default: this checkbox enables the use of the inbox by default, storing all new notifications in each user's inbox.
+    * Notifications with "mutable-content" enabled by default: selecting this checkbox enables the use of mutable content in notifications sent to iOS devices, provided that the appropriate integration with TwinPush has been implemented.
+
+* **Maximum allowed delivery speed**: Here you can set the maximum delivery speed of your notifications. This parameter affects the delivery speed dropdown menu in the advanced settings when configuring a push notification:
+    * Instant: no restrictions apply to the delivery speed.
+    * Fast: delivery speed is limited to 100,000 notifications per minute.
+    * Normal: delivery speed is limited to 10,000 notifications per minute.
+    * Slow: delivery speed is limited to 1,000 notifications per minute.
+
+* **Allow broadcast notifications**: Broadcast notifications allow you to send a single notification to all devices registered with your app. This parameter allows you to restrict this functionality according to your needs:
+    * From API requests and web console: broadcast notifications can be created and sent through both the API and the web console.
+    * Only from API requests: broadcast notifications can only be created and sent through the API.
+    * Only from web console: broadcast notifications can only be created and sent through the web console.
+    * Do not allow: broadcast notifications cannot be created or sent.
 
 
-[![](https://i.imgur.com/UinMfT7l.png)](https://i.imgur.com/UinMfT7.png)
+### API keys
+
+Open **Settings → Integration details** to find the subdomain and application identifier (App ID). The **API keys** panel lists this application’s active and pending keys. Use **Application keys** in the mobile SDK, for example, to register devices. Use **Server keys** in your server integrations to send notifications, look up devices, or read reports. Migrated *API Key* and *API Key Creator* credentials retain their values and permissions.
+
+[![](https://i.imgur.com/wspjcmpl.png)](https://i.imgur.com/wspjcmp.png)
+
+You can view the details of a key by clicking on it, either from the application Settings panel or from the API key management screen.
+
+[![](https://i.imgur.com/4sccurml.png)](https://i.imgur.com/4sccurm.png)
+
+The application owner and users with the **Admin** role can manage keys. For custom roles, **Authentication keys** grants access to key details, and **Manage API keys** allows key management. You can only grant permissions you have for that application.
+
+To access API key management, click **Edit** in the **API keys** panel of the application settings.
+
+[![](https://i.imgur.com/akMj0O1l.png)](https://i.imgur.com/akMj0O1.png)
+
+**IMPORTANT:** Changes to API key permissions, IP restrictions, expiration dates, or revocation may have a direct and immediate impact on the operation of application servers and other systems that make requests to TwinPush, potentially causing service disruptions. Before making any changes, identify the integrations that use these keys and carefully plan their modification, especially in production environments.
+
+1. In **API keys**, click **Edit**, then **Create key** in the panel for the type of key you need.
+2. Name the key so you can identify the integration, select its permissions, and, if needed, enter the allowed IP addresses or CIDR ranges, one per line. An empty IP field adds no key-specific restriction.
+3. Choose an expiry date and click **Save**. If you leave the date blank when creating a key, the default lifetime for that type applies. The key is valid through the end of the selected date in UTC.
+4. Open the pending key’s row, click **Show key**, and confirm. This activates the key. Copy and securely store the full value before closing the details. It is shown only once. You can identify it later by its prefix.
+
+**Note:** When you click **Show key**, TwinPush displays a warning indicating that the full key value can only be viewed once. Make sure you have a secure way to store it before confirming this operation.
+
+To set the **Default lifetime**, click the pencil icon in the application or server keys panel. Enter the number of days or leave it blank to issue keys without a default expiry. This also requires application settings permission. The change applies to new keys of that type.
+
+To replace an active key, open its details and click **Rotate**. This creates a pending key with the same permissions and networks. Reveal and copy the new key, update your integration, and verify that it works before clicking **Revoke** on the old key. Revocation cuts off access immediately. You can also revoke an expired key to hide it from the list. Click **Show revoked keys** to see it again.
 
 
-
-* **Name**: The name your App will show in TwinPush.
-
-* **Time Zone**: You can set here the default time zone of your App, this parameter will affect the way that all time events are displayed to you, like notifications, scheduling and campaigns, but it will not take effect your notifications already scheduled. Please take note that on each campaigns you can also set a different time zone, unique for that campaign.
-
-* **Icon**: Upload here an image that will identify your App in TwinPush.
-
-* **Badge number**: This parameter sets the number displayed over the the icon of your App in iOS devices. This value is +1 by default.
-
-* **Default values**: 
-    * Include new notifications in user inbox by default: this checkbox enable the use of the inbox by default, storing all new notifications into each user inbox.
-    * Notifications with "mutable-content" enabled by default: by checking this box, the use of mutable content in notifications to iOS devices will be enabled, provided that an appropriate integration with TwinPush has been developed.
-
-* **Max deliveries per minute**: You can set here the maximum deliveries per minute of your Notifications. This parameter will affect the Delivery speed dropdown menu at the Advanced settings view when setting a Push notification:
-    * Instant: no restrictions will apply to the delivery speed.
-    * Fast: the delivery speed will be limited to 100.000 per minute.
-    * Normal: the delivery speed will be limited to 10.000 per minute.
-    * Slow: the delivery speed will be limited to 1.000 per minute.
-
-* **Allow broadcast notifications**: Broadcast notifications allows you a mass notification sending to all the devices of your App with a single Notification. This parameter enables you to restrict this function according to your needs:
-    * From API requests and web console: you can create and send broadcast notifications both from the API and the web console.
-    * Only from API requests: creating and sending broadcast notifications is allowed only through the API and it will not be possible from the web console.
-    * Only from web console: creating and sending broadcast notifications is permitted only through the web console and it will not be possible via the API.
-    * Do not allow: creating and sending notifications of this type is not allowed.
 
 ### IP filters
 
-TwinPush has separate IP lists for console access and API requests. Use the public outbound IP that TwinPush sees. For example, your browser might connect through the office VPN, while notification requests come from your server’s outbound IP.
+TwinPush has separate IP lists for console access and API requests. Use the public outbound IP address that TwinPush sees. For example, your browser might connect through the office VPN, while notification requests come from your server’s outbound IP address.
 
 | What to restrict | Where to configure it | What it covers |
 | --- | --- | --- |
@@ -483,28 +514,24 @@ TwinPush has separate IP lists for console access and API requests. Use the publ
 | The team’s server keys | User menu → **Authentication settings** → **IP filter for server keys** | Server keys for every application in the team, including migrated server keys. SDK keys and device requests that do not use an API key are exempt from this filter. |
 | One API key | Application **Settings** → **API keys** → **Edit** → select the key → **Edit** | Requests using that key. For a server key, the team’s server-key filter also applies. |
 
-The team owner configures both filters in **Authentication settings**. To change one application’s console filter, you need settings permission for that application.
+The team owner configures both filters in **Authentication settings**. To change an application’s console filter, you need settings permission for that application.
 
-1. Open the console filter or the team’s server-key filter and select **Edit**.
-2. Enter one IPv4 address, IPv6 address or CIDR range per line. For console access, include your current IP or a range that covers it. For server keys, enter the outbound IPs of your servers.
-3. Select **Review changes** and check the addresses being added and removed. Select **Back to editing** to make a correction or **Confirm and save** to apply the list. To disable that filter, save an empty list. Other filters still apply. If the team allows only part of a network you add to an application’s console filter, the review shows which addresses will have access.
+From the application settings, you can check the status of its IP filter and access its configuration:
 
-Application settings show whether the team’s server-key filter is enabled. Only the team owner can view the team list in **Authentication settings**. If a network on a key falls wholly or partly outside that list, you can still save the key. Its details show a warning. Only addresses allowed by both filters can use the key.
+[![](https://i.imgur.com/irnEPpFl.png)](https://i.imgur.com/irnEPpF.png)
 
-### API keys
+1. Open the console filter or the team’s server-key filter and click **Edit**.
 
-Open **Settings → Integration details** to find the subdomain and application identifier (App ID). The **API keys** panel lists this application’s active and pending keys. Use **Application keys** in the mobile SDK, for example to register devices. Use **Server keys** in your server integrations to send notifications, look up devices or read reports. Migrated *API Key* and *API Key Creator* credentials keep their values and permissions.
+2. Enter one IPv4 address, IPv6 address, or CIDR range per line. For console access, include your current IP address or a range that covers it. For server keys, enter the outbound IP addresses of your servers.
 
-The application owner and users with the **Admin** role can manage keys. For custom roles, **Authentication keys** grants access to key details and **Manage API keys** allows key management. You can only grant permissions you have for that application.
+    [![](https://i.imgur.com/s5ncBANl.png)](https://i.imgur.com/s5ncBAN.png)
 
-1. In **API keys**, select **Edit**, then **Create key** in the panel for the type you need.
-2. Name the key so you can identify the integration, select its permissions and, if needed, enter the allowed IPs or CIDR ranges, one per line. An empty IP field adds no key-specific restriction.
-3. Choose an expiry date and select **Save**. If you leave the date blank when creating a key, the default lifetime for that type applies. The key is valid through the end of the selected date in UTC.
-4. Open the pending key’s row, select **Show key** and confirm. This activates the key. Copy and store the full value before closing the details. It is shown only once. You can identify it later by its prefix.
+3. Click **Review changes** and check the addresses being added and removed. Select **Back to editing** to make a correction or **Confirm and save** to apply the list. To disable that filter, save an empty list. Other filters still apply. If the team allows only part of a network you add to an application’s console filter, the review shows which addresses will have access.
 
-To set the **Default lifetime**, select the pencil in the application or server keys panel. Enter the number of days or leave it blank to issue keys without a default expiry. This also requires application settings permission. The change applies to new keys of that type.
+Application settings show whether the team’s server-key filter is enabled. Only the team owner can view the team list in **Authentication settings**. If a network configured for a key falls wholly or partly outside that list, you can still save the key. Its details show a warning. Only addresses allowed by both filters can use the key.
 
-To replace an active key, open its details and select **Rotate**. This creates a pending key with the same permissions and networks. Reveal and copy the replacement, update your integration, and verify that it works before selecting **Revoke** on the old key. Revocation cuts off access immediately. You can also revoke an expired key to hide it from the list. Select **Show revoked keys** to see it again.
+
+
 
 ### Team Management:
 

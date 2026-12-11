@@ -430,37 +430,72 @@ Al tratarse de una tarea "pesada" TwinPush ofrece la posibilidad de descargarse 
 En los ajustes de la aplicación puedes configurar la consola, gestionar las claves de API de tus integraciones e invitar a las personas que trabajan en ella.
 
 ### Detalle de Aplicación:
-Podremos modificar los datos principales de nuestra Aplicación, tales como:
+Podremos modificar los datos principales de nuestra aplicación, tales como:
 
-[![](https://i.imgur.com/z9lhwvwl.png)](https://i.imgur.com/z9lhwvw.png)
+[![](https://i.imgur.com/ygcawyal.png)](https://i.imgur.com/ygcawya.png)
 
-* **Nombre**: Nombre de la Aplicación que se muestra en TwinPush.
+* **Nombre**: Nombre de la aplicación que se muestra en TwinPush.
 
-* **Zona horaria**: Modificar la zona horaria por defecto de nuestra aplicación, esto influirá en el envío de notificaciones y la programación horaria de las campañas, aun así, en cada campaña podremos definir una zona horaria única para esta campaña.
+* **Subdominio**: Subdominio de TwinPush al que pertenece la aplicación. Este campo es informativo y no puede modificarse desde esta pantalla.
 
-* **Icono**: Subir imagen con el icono que identificará nuestra Aplicación en TwinPush.
+* **Zona horaria**: Permite modificar la zona horaria por defecto de nuestra aplicación. Esto influirá en el envío de notificaciones y en la programación horaria de las campañas. No obstante, en cada campaña podremos definir una zona horaria específica.
 
-* **Badge number**: Este parámetro configura el número que aparece encima del icono de nuestra aplicación en los dispositivos iOS. Siendo por defecto +1.
+* **Icono**: Permite subir una imagen con el icono que identificará nuestra aplicación en TwinPush.
+
+* **Badge por defecto**: Este parámetro configura el número que aparece sobre el icono de nuestra aplicación en los dispositivos iOS. Su valor por defecto es +1.
 
 * **Valores por defecto**:
-    * Incluir por defecto las notificaciones nuevas en el buzón de usuario: esta casilla habilita el uso por defecto del buzón, almacenando todas las notificaciones nuevas en cada buzón de usuario.
-    * Notificaciones con "contenido mutable" activado por defecto: marcando esta casilla se habilitará el uso de contenido mutable en notificaciones a dispositivos iOS, siempre que se haya desarrollado una apropiada integración con TwinPush.
+    * Incluir por defecto las notificaciones nuevas en el buzón de usuario: esta casilla habilita el uso por defecto del buzón, almacenando todas las notificaciones nuevas en el buzón de cada usuario.
+    * Notificaciones con "contenido mutable" activado por defecto: marcando esta casilla se habilitará el uso de contenido mutable en las notificaciones a dispositivos iOS, siempre que se haya realizado una integración adecuada con TwinPush.
 
-* **Velocidad máxima de envío**: Aquí puedes ajustar la velocidad máxima de envío de notificaciones. Este parámetro afectará al menú desplegable de velocidad de envío en la configuración avanzada de Notificaciones:
+* **Velocidad de envío máxima permitida**: Aquí puedes ajustar la velocidad máxima de envío de notificaciones. Este parámetro afectará al menú desplegable de velocidad de envío en la configuración avanzada de notificaciones:
     * Inmediata: no hay restricciones en la velocidad de envío.
-    * Rápida: velocidad de envío limitada a 100.000 por minuto.
-    * Normal: velocidad de envío limitada a 10.000 por minuto.
-    * Lenta: Velocidad de envío limitada a 1.000 por minuto. 
+    * Rápida: velocidad de envío limitada a 100.000 notificaciones por minuto.
+    * Normal: velocidad de envío limitada a 10.000 notificaciones por minuto.
+    * Lenta: velocidad de envío limitada a 1.000 notificaciones por minuto.
 
-* **Permitir envíos broadcast**: Los envíos broadcast permiten realizar un envío masivo a todos los dispositivos de tu App con una sola Notificación. Este parámetro permite restringir esta función según tus necesidades:
-    * Desde API y consola web: se permite crear y enviar notificaciones broadcast tanto desde el API como desde la consola web.
-    * Solo desde API: se permite crear y enviar notificaciones broadcast solamente desde el API y no será posible desde la consola web.
-    * Solo desde consola web: se permite crear y enviar notificaciones broadcast solamente desde la consola web y no será posible hacerlo desde el API.
+* **Permitir envíos broadcast**: Los envíos broadcast permiten realizar un envío masivo a todos los dispositivos de tu aplicación con una sola notificación. Este parámetro permite restringir esta función según tus necesidades:
+    * Desde API y consola web: se permite crear y enviar notificaciones broadcast tanto desde la API como desde la consola web.
+    * Solo desde API: se permite crear y enviar notificaciones broadcast únicamente desde la API.
+    * Solo desde consola web: se permite crear y enviar notificaciones broadcast únicamente desde la consola web.
     * No permitir: no se permite crear ni enviar notificaciones de este tipo.
+
+
+
+### Claves de API
+
+En **Ajustes → Datos de integración** encontrarás el subdominio y el identificador de la aplicación (App ID). El panel **Claves de API** muestra las claves activas o pendientes de esa aplicación. Usa **Claves de aplicación** para el SDK móvil, por ejemplo, para registrar dispositivos. Usa **Claves de servidor** en tus integraciones para enviar notificaciones, consultar dispositivos o leer informes. Las antiguas *API Key* y *API Key Creator* conservan su valor y sus permisos tras la migración.
+
+[![](https://i.imgur.com/yMawrcrl.png)](https://i.imgur.com/yMawrcr.png)
+
+Puedes consultar los detalles de una clave pulsando sobre ella, tanto desde el panel de Ajustes de la aplicación como desde la pantalla de gestión de claves de API.
+
+[![](https://i.imgur.com/HXJCcM2l.png)](https://i.imgur.com/HXJCcM2.png)
+
+El propietario de la aplicación y los usuarios con el rol Administrador pueden gestionar claves. Si usas un rol personalizado, el permiso **Claves de autenticación** permite consultar los detalles y **Gestionar claves de API** permite gestionarlas. Solo puedes conceder permisos que tengas en esa aplicación.
+
+Para acceder a la gestión de claves de API, pulsa **Editar** en el panel **Claves de API** de los ajustes de la aplicación.
+
+[![](https://i.imgur.com/Zzxgiq6l.png)](https://i.imgur.com/Zzxgiq6.png)
+
+**IMPORTANTE:** Los cambios en los permisos, las restricciones por IP, la caducidad o la revocación de las claves de API pueden afectar de forma directa e inmediata al funcionamiento de los servidores de aplicaciones y otros sistemas que realizan peticiones a TwinPush, pudiendo provocar interrupciones del servicio. Antes de realizar cualquier cambio, comprueba las integraciones que utilizan dichas claves y planifica cuidadosamente su modificación, especialmente en entornos de producción.
+
+1. En **Claves de API**, pulsa **Editar** y luego **Crear clave** en el panel del tipo de clave que necesitas.
+2. Dale un nombre que identifique la integración, selecciona los permisos y, si procede, introduce las direcciones IP o redes CIDR permitidas, una por línea. Un campo de IP vacío deja la clave sin restricciones propias.
+3. Elige la fecha de caducidad y pulsa **Guardar**. Si dejas la fecha vacía al crearla, se aplica la duración predeterminada de ese tipo de clave. La clave es válida hasta el final de la fecha indicada en UTC.
+4. Abre la fila de la clave pendiente, pulsa **Mostrar clave** y confirma. Esto la activa. Copia el valor completo y guárdalo de forma segura antes de cerrar el detalle. Solo se muestra una vez. Después podrás identificarla por su prefijo.
+
+**Nota:** Al pulsar **Mostrar clave**, TwinPush muestra una advertencia indicando que el valor completo de la clave solo podrá visualizarse una vez. Asegúrate de disponer de un medio seguro para almacenarlo antes de confirmar esta operación.
+
+Para fijar la **Caducidad predeterminada**, pulsa el icono del lápiz del panel de claves de aplicación o de servidor. Introduce la duración en días o déjala vacía para emitir claves sin caducidad por defecto. Necesitas también el permiso de ajustes de aplicación. El cambio se aplica a las claves nuevas de ese tipo.
+
+Para sustituir una clave activa, abre su detalle y pulsa **Rotar**. Se crea una clave pendiente con los mismos permisos y redes. Muestra y copia la nueva clave, actualiza la integración y comprueba que funciona antes de **Revocar** la anterior. La revocación corta el acceso de inmediato. También puedes revocar una clave caducada para ocultarla del listado y consultarla después con **Mostrar claves revocadas**.
+
+
 
 ### Filtros por IP
 
-TwinPush tiene listas independientes para el acceso a la consola y para las peticiones de API. Usa la IP pública de salida que ve TwinPush. Por ejemplo, la consola puede recibir la IP de la VPN de la oficina y la API, la del servidor que envía notificaciones.
+TwinPush tiene listas independientes para el acceso a la consola y para las peticiones de API. Utiliza la IP pública de salida que ve TwinPush. Por ejemplo, la consola puede recibir la IP de la VPN de la oficina y la API, la del servidor que envía notificaciones.
 
 | Qué quieres restringir | Dónde se configura | A quién afecta |
 | --- | --- | --- |
@@ -471,26 +506,21 @@ TwinPush tiene listas independientes para el acceso a la consola y para las peti
 
 El propietario del equipo configura los dos filtros de **Ajustes de autenticación**. Para cambiar el filtro de consola de una aplicación, necesitas el permiso de ajustes de esa aplicación.
 
-1. Abre el panel del filtro de consola o de claves de servidor del equipo y pulsa **Editar**.
+Desde los ajustes de la aplicación puedes consultar el estado de su filtro por IP y acceder a su configuración:
+
+[![](https://i.imgur.com/Uj5DLNdl.png)](https://i.imgur.com/Uj5DLNd.png)
+
+1. Abre el panel del filtro de consola o del filtro de claves de servidor del equipo y pulsa **Editar**.
+
 2. Introduce una dirección IPv4, IPv6 o red CIDR por línea. Para activar el filtro de consola, incluye tu IP actual o un rango que la contenga. Para las claves de servidor, introduce las IP de salida de tus servidores.
-3. Pulsa **Revisar cambios**. Comprueba las entradas que se añaden y las que se quitan. Elige **Volver a editar** para corregirlas o **Confirmar y guardar** para aplicarlas. Para desactivar ese filtro, guarda la lista vacía. Los demás filtros siguen aplicándose. Si añades una red al filtro de consola de la aplicación que el equipo solo permite en parte, la revisión indica qué direcciones tendrán acceso.
 
-En los ajustes de la aplicación puedes ver si el equipo tiene activo el filtro para claves de servidor. Solo el propietario puede consultar la lista del equipo desde **Ajustes de autenticación**. Si configuras en una clave una red total o parcialmente fuera de esa lista, podrás guardarla y verás un aviso. Solo las direcciones permitidas por ambos filtros podrán usar la clave.
+    [![](https://i.imgur.com/Er0baj1l.png)](https://i.imgur.com/Er0baj1.png)
 
-### Claves de API
+3. Pulsa **Revisar cambios**. Comprueba las entradas que se añaden y las que se eliminan. Elige **Volver a editar** para corregirlas o **Confirmar y guardar** para aplicarlas. Para desactivar ese filtro, guarda la lista vacía. Los demás filtros siguen aplicándose. Si añades una red al filtro de consola de la aplicación que el equipo solo permite en parte, la revisión indica qué direcciones tendrán acceso.
 
-En **Ajustes → Datos de integración** encontrarás el subdominio y el identificador de la aplicación (App ID). El panel **Claves de API** muestra las claves activas o pendientes de esa aplicación. Usa **Claves de aplicación** para el SDK móvil, por ejemplo, para registrar dispositivos. Usa **Claves de servidor** en tus integraciones para enviar notificaciones, consultar dispositivos o leer informes. Las antiguas *API Key* y *API Key Creator* conservan su valor y sus permisos tras la migración.
+En los ajustes de la aplicación puedes ver si el equipo tiene activo el filtro para claves de servidor. Solo el propietario puede consultar la lista del equipo desde **Ajustes de autenticación**. Si configuras en una clave una red que está total o parcialmente fuera de esa lista, podrás guardarla y verás un aviso. Solo las direcciones permitidas por ambos filtros podrán usar la clave.
 
-El propietario de la aplicación y el rol Administrador pueden gestionar claves. Si usas un rol personalizado, el permiso **Claves de autenticación** permite consultar los detalles y **Gestionar claves de API** permite gestionarlas. Solo puedes conceder permisos que tengas en esa aplicación.
 
-1. En **Claves de API**, pulsa **Editar** y luego **Crear clave** en el panel del tipo que necesitas.
-2. Dale un nombre que identifique la integración, selecciona los permisos y, si procede, introduce las IP o redes CIDR permitidas, una por línea. Un campo de IP vacío deja la clave sin restricciones propias.
-3. Elige la fecha de caducidad y pulsa **Guardar**. Si dejas la fecha vacía al crearla, se aplica la duración predeterminada de ese tipo. La clave es válida hasta el final de la fecha indicada en UTC.
-4. Abre la fila de la clave pendiente, pulsa **Mostrar clave** y confirma. Esto la activa. Copia el valor completo y guárdalo antes de cerrar el detalle. Solo se muestra una vez. Después podrás identificarla por su prefijo.
-
-Para fijar la **Caducidad predeterminada**, pulsa el lápiz del panel de claves de aplicación o de servidor. Introduce la duración en días o déjala vacía para emitir claves sin caducidad por defecto. Necesitas también el permiso de ajustes de aplicación. El cambio se aplica a las claves nuevas de ese tipo.
-
-Para sustituir una clave activa, abre su detalle y pulsa **Rotar**. Se crea una clave pendiente con los mismos permisos y redes. Muestra y copia la nueva, actualiza la integración y comprueba que funciona antes de **Revocar** la anterior. La revocación corta el acceso de inmediato. También puedes revocar una clave caducada para ocultarla del listado y consultarla después con **Mostrar claves revocadas**.
 
 ### Gestión de Equipo:
 
