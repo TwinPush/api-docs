@@ -99,7 +99,8 @@ You can remove the authentication method if you want to replace it with another 
 
 Only the account owner can access this information from the user menu, under **View license information**.
 
-[![](https://i.imgur.com/sLtqMyLl.png)](https://imgur.com/sLtqMyL)
+[![](https://i.imgur.com/XZmQ6fUl.png)](https://imgur.com/XZmQ6fU)
+
 
 This window shows the current usage of the account license, including:
 

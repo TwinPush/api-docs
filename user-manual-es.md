@@ -97,7 +97,8 @@ Puedes eliminar el método de autenticación si quieres reemplazarlo por otro o 
 
 Solo el propietario de la cuenta puede consultar esta información desde el menú de usuario, en **Ver información de licencia**.
 
-[![](https://i.imgur.com/nWdiKUNl.png)](https://imgur.com/nWdiKUN)
+[![](https://i.imgur.com/r1f8Yetl.png)](https://imgur.com/r1f8Yet)
+
 
 En esta ventana TwinPush muestra el uso actual de la licencia de la cuenta, incluyendo:
 
