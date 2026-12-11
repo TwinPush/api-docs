@@ -92,6 +92,24 @@ Es importante que canceles la autenticación en dos factores si vas a dejar de t
 
 Puedes eliminar el método de autenticación si quieres reemplazarlo por otro o dejar de utilizarlo. Al desactivarlo se borrará también el registro de dispositivos recordados.
 
+
+### Información de la licencia
+
+Solo el propietario de la cuenta puede consultar esta información desde el menú de usuario, en **Ver información de licencia**.
+
+[![](https://i.imgur.com/nWdiKUNl.png)](https://imgur.com/nWdiKUN)
+
+En esta ventana TwinPush muestra el uso actual de la licencia de la cuenta, incluyendo:
+
+* **Dispositivos activos**: número de dispositivos activos respecto al límite contratado.
+* **Campañas activas**: número de campañas simultáneamente activas respecto al máximo permitido.
+
+TwinPush basa sus licencias en el número de **dispositivos activos**. Un dispositivo activo es aquel que se ha registrado en la plataforma y que ha mostrado actividad al menos una vez dentro del periodo configurado para la cuenta. Por defecto, este periodo es de **6 meses**. Si un dispositivo permanece ese tiempo sin actividad, pasará a considerarse inactivo, dejará de recibir notificaciones, dejará de reportar estadísticas y dejará de contar dentro de la licencia.
+
+El propietario también recibe un aviso por correo electrónico cuando el uso de dispositivos alcanza el **90%** o el **95%** de la cuota, o cuando la supera. El correo muestra el porcentaje real de uso.
+
+
+
 ## Aplicaciones
 
 La primera vez que accedes, te pediremos que crees tu primera App, por el momento sólo será necesario el Nombre de tu App y un ícono para tu propia referencia. Más adelante podrás modificar estos parámetros. Al hacer clic en Crear App, estarás creando el espacio de trabajo para tu App.
@@ -488,6 +506,8 @@ Para acceder a la gestión de claves de API, pulsa **Editar** en el panel **Clav
 **Nota:** Al pulsar **Mostrar clave**, TwinPush muestra una advertencia indicando que el valor completo de la clave solo podrá visualizarse una vez. Asegúrate de disponer de un medio seguro para almacenarlo antes de confirmar esta operación.
 
 Para fijar la **Caducidad predeterminada**, pulsa el icono del lápiz del panel de claves de aplicación o de servidor. Introduce la duración en días o déjala vacía para emitir claves sin caducidad por defecto. Necesitas también el permiso de ajustes de aplicación. El cambio se aplica a las claves nuevas de ese tipo.
+
+   > **Avisos de caducidad:** TwinPush envía avisos por correo electrónico cuando una clave de API se acerca a su fecha de caducidad. Estos avisos ayudan a planificar la renovación o sustitución de la clave antes de que deje de funcionar. Si una clave se utiliza en servidores o integraciones en producción, cualquier cambio en su configuración, rotación, revocación o caducidad puede afectar de forma inmediata al servicio que realiza peticiones a TwinPush. Por ello, conviene planificar estos cambios con antelación y validar la integración tras cada modificación.
 
 Para sustituir una clave activa, abre su detalle y pulsa **Rotar**. Se crea una clave pendiente con los mismos permisos y redes. Muestra y copia la nueva clave, actualiza la integración y comprueba que funciona antes de **Revocar** la anterior. La revocación corta el acceso de inmediato. También puedes revocar una clave caducada para ocultarla del listado y consultarla después con **Mostrar claves revocadas**.
 

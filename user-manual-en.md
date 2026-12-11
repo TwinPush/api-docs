@@ -94,6 +94,24 @@ It is important to disable two-factor authentication if you are no longer going 
 
 You can remove the authentication method if you want to replace it with another one or stop using it. When deactivated, the record of remembered devices will also be deleted.
 
+
+### License information
+
+Only the account owner can access this information from the user menu, under **View license information**.
+
+[![](https://i.imgur.com/sLtqMyLl.png)](https://imgur.com/sLtqMyL)
+
+This window shows the current usage of the account license, including:
+
+* **Devices**: number of active devices compared with the contracted limit.
+* **Active campaigns**: number of simultaneously active campaigns compared with the maximum allowed.
+
+TwinPush licenses are based on the number of **active devices**. An active device is one that has been registered in the platform and has shown activity at least once during the period configured for the account. By default, this period is **6 months**. If a device remains inactive for that period, it becomes inactive, stops receiving notifications, stops reporting statistics and no longer counts towards the license.
+
+The owner also receives an email notification when device usage reaches **90%** or **95%** of the quota, or when it exceeds it. The email shows the actual usage percentage.
+
+
+
 ## Apps
 
 The first time you access to TwinPush, we will ask you to create your first App, by the moment we will only ask you your App Name and your App Icon, just for your own reference. Later, you may modify these settings. When clicking to Create App you wil be creating the workspace for your App.
@@ -498,6 +516,8 @@ To access API key management, click **Edit** in the **API keys** panel of the ap
 **Note:** When you click **Show key**, TwinPush displays a warning indicating that the full key value can only be viewed once. Make sure you have a secure way to store it before confirming this operation.
 
 To set the **Default lifetime**, click the pencil icon in the application or server keys panel. Enter the number of days or leave it blank to issue keys without a default expiry. This also requires application settings permission. The change applies to new keys of that type.
+
+   > **Expiry notifications:** TwinPush sends email notifications when an API key is approaching its expiry date. These notifications help you plan the renewal or replacement of the key before it stops working. If a key is used by production servers or integrations, any change to its configuration, rotation, revocation or expiry may have an immediate impact on the service making requests to TwinPush. For this reason, such changes should be planned in advance and the integration should be verified after each modification.
 
 To replace an active key, open its details and click **Rotate**. This creates a pending key with the same permissions and networks. Reveal and copy the new key, update your integration, and verify that it works before clicking **Revoke** on the old key. Revocation cuts off access immediately. You can also revoke an expired key to hide it from the list. Click **Show revoked keys** to see it again.
 
